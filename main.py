@@ -1,31 +1,12 @@
 import customtkinter as ctk
 from controladores.controlador import cadastrar_produto, atualizar_produto, excluir_produto
 
+janela = ctk.CTk()
+janela.title("Sistema de Gestão")
+janela.geometry("600x400")
+janela.maxsize(width=500, height=300)
+janela.minsize(width=300, height=200)
+ctk.set_default_color_theme("dark-blue")
+ctk.set_appearance_mode("dark")
 
-def caixa_cadastro(janela, funcao):
-    
-
-
-    botao = ctk.CTkButton(
-        janela,
-        text="salvar",
-        command= funcao
-    )
-    botao.pack(pady=20)
-
-
-def iniciar_janela_principal():
-    global janela, caixa_nome
-    janela = ctk.CTk()
-    janela.geometry("400x300") 
-    caixa_nome = ctk.CTkEntry(
-        janela,
-        placeholder_text="Digite o Nome do Produto",
-        width=200
-    )
-    caixa_nome.pack(pady=20)
-    caixa_cadastro(janela, lambda:cadastrar_produto())
-    janela.mainloop()
-
-
-iniciar_janela_principal()
+janela.mainloop()

@@ -1,7 +1,9 @@
 import sqlite3
 from datetime import datetime
 def conectar():
-    return sqlite3.connect("banco_principal.db")
+    # Colocamos um 'r' antes do texto para o Python aceitar as barras do Windows numa boa
+    return sqlite3.connect(r"C:\\Users\\spere\\OneDrive\\Desktop\\chekpoints\\checkpoiny_sistema_de_gestao\\banco_principal.db")
+
 
 
 def criar_produto():
@@ -58,7 +60,9 @@ def listar_produto():
         SELECT id, nome, preco, quantidade, data_inserido FROM produtos 
         """)
         resultados = cursor.fetchall()
-        return resultados
+        if resultados is None:
+            return [] , resultados
+        conexao.commit()
     except sqlite3.Error as erro:
         print(f"Erro: {erro}")
     finally:
