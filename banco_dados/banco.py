@@ -1,8 +1,11 @@
-import sqlite3
 from datetime import datetime
+# ADICIONE ESSAS DUAS LINHAS PARA TESTAR:
+import sqlite3
+print("O ARQUIVO DE LISTAR ESTÁ LENDO ESTE BANCO:", sqlite3.connect(r"C:\\Users\spere\\OneDrive\Desktop\\chekpoints\\checkpoiny_sistema_de_gestao\\banco_principal.db").execute("SELECT sqlite_version()").fetchone())
+
 def conectar():
     # Colocamos um 'r' antes do texto para o Python aceitar as barras do Windows numa boa
-    return sqlite3.connect(r"C:\\Users\\spere\\OneDrive\\Desktop\\chekpoints\\checkpoiny_sistema_de_gestao\\banco_principal.db")
+    return sqlite3.connect(r"C:\\banco_principal.db")
 
 
 
@@ -54,10 +57,10 @@ def cadastrar_produto(nome, preco, quantidade):
 def listar_produto():
     conexao = None
     try:
-        conexao = conectar()
+        conexao = sqlite3.connect(r"C:\banco_principal.db")
         cursor = conexao.cursor()
         cursor.execute("""
-        SELECT id, nome, preco, quantidade, data_inserido FROM produtos 
+        SELECT * FROM produtos 
         """)
         resultados = cursor.fetchall()
         if resultados is None:

@@ -7,7 +7,7 @@ janela.maxsize(width=800, height=400)
 janela.minsize(width=300, height=200)
 ctk.set_appearance_mode("dark")
 
-    #cabeçalho
+    #cabeçalho  
 
 tela_cbl = ctk.CTkLabel (
     janela,

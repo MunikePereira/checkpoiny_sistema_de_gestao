@@ -1,4 +1,10 @@
+import os
+import sys
+PASTA_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PASTA_RAIZ not in sys.path:
+    sys.path.append("C:\\Users\\spere\\OneDrive\\Desktop\\chekpoints\\checkpoiny_sistema_de_gestao")
 from banco_dados.banco import cadastrar_produto, atualizar_produto, excluir_produto
+
 
 def processamento_cadastro(nome, preco, quantidade):
     if nome == "" or preco == "" or quantidade == "":

@@ -21,6 +21,7 @@ lbl_nome = ctk.CTkTextbox(
 lbl_nome.pack(pady=20)
 
 
+
 lista = listar_produto()
 
 if lista is None:

@@ -11,13 +11,14 @@ def salvar_dados():
     preco = preco_produto.get()
     qtd = qtd_produto.get()
 
+    mensagem = processamento_cadastro(nome, preco, qtd)
+    print("RESPOSTA",mensagem)
     
     nome_produto.delete(0, 'end')
     preco_produto.delete(0, 'end')
     qtd_produto.delete(0, 'end')
 
-    mensagem = processamento_cadastro(nome, preco, qtd)
-    print(mensagem)
+
 
 
 
