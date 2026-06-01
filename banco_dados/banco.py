@@ -18,7 +18,7 @@ def criar_produto():
             CREATE TABLE IF NOT EXISTS produtos(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
-                preco DECIMAL(6,3),
+                preco INTEGER NOT NULL,
                 quantidade INTEGER NOT NULL,
                 data_inserido DATE NOT NULL
                 )
@@ -60,7 +60,7 @@ def listar_produto():
         conexao = sqlite3.connect(r"C:\banco_principal.db")
         cursor = conexao.cursor()
         cursor.execute("""
-        SELECT * FROM produtos 
+        SELECT id, nome, preco, quantidade, data_inserido FROM produtos 
         """)
         resultados = cursor.fetchall()
         if resultados is None:
@@ -98,6 +98,7 @@ def atualizar_produto(id, novo_nome, novo_preco, nova_quantidade):
             conexao.close()
 
 
+
 def excluir_produto(id_deletado):
     conexao = None
     try:
@@ -116,3 +117,14 @@ def excluir_produto(id_deletado):
     finally:
         if conexao:
             conexao.close()
+
+if __name__ == "__main__":
+    # 1. Inicializa o banco de dados
+    criar_produto()
+
+    
+    # 2. Insere alguns produtos de teste
+    cadastrar_produto("Notebook Nitro 5", 45, 10)
+    
+    # 3. Mostra os resultados no terminal
+    listar_produto()
