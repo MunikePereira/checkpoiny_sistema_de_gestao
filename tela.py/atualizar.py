@@ -7,22 +7,24 @@ if PASTA_RAIZ not in sys.path:
 from controladores.controlador import atualizar_produto
 
 def salvar_dados():
-    global nome_produto, preco_produto, qtd_produto
-    nome = nome_produto.get()
+    global id_produto, nome_produto, preco_produto, qtd_produto
+
+    id = id_produto.get()
+    nome = nome_produto
     preco = preco_produto.get()
     qtd = qtd_produto.get()
 
     
-    nome_produto.delete(0, 'end')
+    id_produto.delete(0, 'end')
     preco_produto.delete(0, 'end')
     qtd_produto.delete(0, 'end')
 
-    mensagem =atualizar_produto(nome, preco, qtd)
+    mensagem =atualizar_produto(nome, preco, qtd, id)
     print(mensagem)
 
 
 def atualizar(janela):
-    global nome_produto, preco_produto, qtd_produto
+    global id_produto, nome_produto, preco_produto, qtd_produto
 
 #cabeçalho
 
@@ -35,7 +37,23 @@ def atualizar(janela):
     tela_cbl.pack(pady=20)
 
 
-        # nome do produto
+        # id do produto
+
+    lbl_id = ctk.CTkLabel(
+        janela,
+        text="ID do Produto:",
+        font=("arial", 15, "bold")
+    )
+    lbl_id.pack(pady=(0, 0), anchor="w", padx=100)
+    id_produto = ctk.CTkEntry(
+        
+        janela,
+        placeholder_text="Ex: 123",
+        font=("arial", 10, "bold")
+    )
+    id_produto.pack(pady=(2, 8), anchor="w", padx=100)
+
+        #nome do produto
 
     lbl_nome = ctk.CTkLabel(
         janela,

@@ -1,10 +1,4 @@
 import customtkinter as ctk
-import os
-import sys
-from datetime import datetime
-PASTA_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if PASTA_RAIZ not in sys.path:
-    sys.path.append("C:\\Users\\spere\\OneDrive\\Desktop\\chekpoints\\checkpoiny_sistema_de_gestao")
 from banco_dados.banco import listar_produto
 
 def listar(janela):
@@ -34,5 +28,4 @@ def listar(janela):
             lbl_nome.insert("end", texto_pronto)
     else:
         lbl_nome.insert("end", "Nenhum produto cadastrado no banco de dados.\n")
-
 

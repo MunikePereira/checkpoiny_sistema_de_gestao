@@ -1,11 +1,9 @@
 from datetime import datetime
 # ADICIONE ESSAS DUAS LINHAS PARA TESTAR:
 import sqlite3
-print("O ARQUIVO DE LISTAR ESTÁ LENDO ESTE BANCO:", sqlite3.connect(r"C:\\Users\spere\\OneDrive\Desktop\\chekpoints\\checkpoiny_sistema_de_gestao\\banco_principal.db").execute("SELECT sqlite_version()").fetchone())
-
 def conectar():
     # Colocamos um 'r' antes do texto para o Python aceitar as barras do Windows numa boa
-    return sqlite3.connect(r"C:\\banco_principal.db")
+    return sqlite3.connect("banco_principal.db")
 
 
 
